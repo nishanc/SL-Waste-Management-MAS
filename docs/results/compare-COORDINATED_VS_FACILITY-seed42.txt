@@ -1,0 +1,45 @@
+=== B vs F: Coordinated MAS vs Facility disruption ===
+Left : B_B_COORDINATED
+Right: F_F_FACILITY_DISRUPTION
+Configuration differences: [B: Neighbourhoods tender collections; trucks bid; facilities negotiate unloading slots., F: Coordinated MAS; the residual facility drops to 1 unloading bay from tick 30 for 40 minutes.]
+Identical external workload: true
+Metric                           Unit         Left        Right        Delta
+Collected (total)                  kg      14023.5      14023.5         +0.0
+Collected recyclable               kg       5774.7       5774.7         +0.0
+Collected residual                 kg       8248.8       8248.8         +0.0
+Delivered to RF                    kg       4407.8       4407.8         +0.0
+Delivered to WF                    kg       4475.0       4475.0         +0.0
+Uncollected at end                 kg       2419.1       2419.1         +0.0
+On trucks at end                   kg       5140.7       5140.7         +0.0
+Peak overflow                      kg          0.0          0.0         +0.0
+Overflow exposure              kg-min          0.0          0.0         +0.0
+Requests served                 count          8.0          8.0         +0.0
+Mean wait (served)                min         17.9         17.9         +0.0
+Max wait (served)                 min         33.0         33.0         +0.0
+Unserved requests               count          0.0          0.0         +0.0
+Outstanding at end              count          0.0          0.0         +0.0
+Travel distance                    km        114.7        114.7         +0.0
+Mean truck utilisation              %         96.9         96.9         +0.0
+Peak queue RF                  trucks          0.0          0.0         +0.0
+Peak queue WF                  trucks          0.0          1.0         +1.0
+ACL messages sent               count        147.0        150.0         +3.0
+First divergence tick: 63
+Service-order differences (truck@tick per neighbourhood):
+  none
+Truck x neighbourhood collections (left/right):
+  T1: N1 1/1  N2 0/0  N3 1/1  N4 0/0  
+  T2: N1 1/1  N2 2/2  N3 0/0  N4 0/0  
+  T3: N1 0/0  N2 0/0  N3 1/1  N4 1/1  
+Routes:
+  T1: identical (5 arrivals)
+  T2: identical (5 arrivals)
+  T3: diverges at arrival #4: RF@83 vs RF@87
+Candidate patterns (left):
+  [not observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T1 1/2; N2: T2 2/2; N3: T1 1/2; N4: T3 1/1)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.07 (T1 3620 kg, T2 4947 kg, T3 3807 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=0}, queued truck-minutes {RF=0, WF=0}
+Candidate patterns (right):
+  [not observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T1 1/2; N2: T2 2/2; N3: T1 1/2; N4: T3 1/1)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.07 (T1 3620 kg, T2 4947 kg, T3 3807 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=1}, queued truck-minutes {RF=0, WF=4}
+Note: Outcome differences come from the stated configuration difference; both runs share the same seed and external workload.

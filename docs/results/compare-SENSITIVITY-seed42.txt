@@ -1,0 +1,48 @@
+=== Sensitivity to initial conditions (B vs E) ===
+Left : B_B_COORDINATED
+Right: E_E_PERTURBATION
+Configuration differences: [B: Neighbourhoods tender collections; trucks bid; facilities negotiate unloading slots., E: Clone of B; truck T1 becomes available one tick later (tick 1 instead of tick 0). Nothing else changes.]
+Identical external workload: true
+Metric                           Unit         Left        Right        Delta
+Collected (total)                  kg      14023.5      14214.2       +190.7
+Collected recyclable               kg       5774.7       5843.3        +68.6
+Collected residual                 kg       8248.8       8370.9       +122.1
+Delivered to RF                    kg       4407.8       2607.5      -1800.3
+Delivered to WF                    kg       4475.0       3103.3      -1371.7
+Uncollected at end                 kg       2419.1       2228.4       -190.7
+On trucks at end                   kg       5140.7       8503.4      +3362.7
+Peak overflow                      kg          0.0          0.0         +0.0
+Overflow exposure              kg-min          0.0          0.0         +0.0
+Requests served                 count          8.0          8.0         +0.0
+Mean wait (served)                min         17.9         19.6         +1.8
+Max wait (served)                 min         33.0         39.0         +6.0
+Unserved requests               count          0.0          0.0         +0.0
+Outstanding at end              count          0.0          0.0         +0.0
+Travel distance                    km        114.7        120.6         +5.9
+Mean truck utilisation              %         96.9         96.9         -0.0
+Peak queue RF                  trucks          0.0          0.0         +0.0
+Peak queue WF                  trucks          0.0          0.0         +0.0
+ACL messages sent               count        147.0        169.0        +22.0
+First divergence tick: 0
+Service-order differences (truck@tick per neighbourhood):
+  N1: [T1@t10, T2@t71]  vs  [T2@t10, T3@t71]
+  N2: [T2@t11, T2@t93]  vs  [T3@t11, T3@t93]
+  N3: [T3@t12, T1@t77]  vs  [T1@t15, T1@t84]
+  N4: [T3@t32, T3@t107]  vs  [T2@t38, T1@t107]
+Truck x neighbourhood collections (left/right):
+  T1: N1 1/0  N2 0/0  N3 1/2  N4 0/0  
+  T2: N1 1/1  N2 2/0  N3 0/0  N4 0/1  
+  T3: N1 0/1  N2 0/2  N3 1/0  N4 1/0  
+Routes:
+  T1: diverges at arrival #1: N1@9 vs N3@14
+  T2: diverges at arrival #1: N2@10 vs N1@9
+  T3: diverges at arrival #1: N3@11 vs N2@10
+Candidate patterns (left):
+  [not observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T1 1/2; N2: T2 2/2; N3: T1 1/2; N4: T3 1/1)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.07 (T1 3620 kg, T2 4947 kg, T3 3807 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=0}, queued truck-minutes {RF=0, WF=0}
+Candidate patterns (right):
+  [not observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T2 1/2; N2: T3 2/2; N3: T1 2/2; N4: T2 1/1)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.10 (T1 3049 kg, T2 4568 kg, T3 4947 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=0}, queued truck-minutes {RF=0, WF=0}
+Note: Divergence between these runs shows that this system is sensitive to a small change in initial conditions (one truck available one tick later). Divergence alone does not prove mathematical chaos or a strict butterfly effect: the system is discrete and finite, and no Lyapunov exponent or long-run separation rate was measured.

@@ -1,0 +1,48 @@
+=== A+C vs C: Fixed plan with the same breakdown vs Breakdown recovery ===
+Left : A+C_A_FIXED_PLAN_BREAKDOWN
+Right: C_C_BREAKDOWN
+Configuration differences: [A+C: Fixed-plan baseline with the breakdown of preset C (T2 at tick 80, 30 min repair)., C: Coordinated MAS; truck T2 breaks down at tick 80 (while loading at N1, with N2 queued) and is repaired after 30 minutes.]
+Identical external workload: true
+Metric                           Unit         Left        Right        Delta
+Collected (total)                  kg      11539.6      13392.1      +1852.5
+Collected recyclable               kg       4602.4       5367.3       +764.9
+Collected residual                 kg       6937.2       8024.8      +1087.6
+Delivered to RF                    kg       1524.6       2895.6      +1371.0
+Delivered to WF                    kg       4453.5       3494.4       -959.1
+Uncollected at end                 kg       4903.0       3050.5      -1852.5
+On trucks at end                   kg       5561.5       7002.1      +1440.6
+Peak overflow                      kg          0.0          0.0         +0.0
+Overflow exposure              kg-min          0.0          0.0         +0.0
+Requests served                 count          4.0          8.0         +4.0
+Mean wait (served)                min         16.0         21.0         +5.0
+Max wait (served)                 min         30.0         39.0         +9.0
+Unserved requests               count          0.0          1.0         +1.0
+Outstanding at end              count          2.0          1.0         -1.0
+Travel distance                    km        116.4        110.1         -6.3
+Mean truck utilisation              %         90.8         90.0         -0.8
+Peak queue RF                  trucks          0.0          0.0         +0.0
+Peak queue WF                  trucks          0.0          0.0         +0.0
+ACL messages sent               count         39.0        177.0       +138.0
+First divergence tick: 0
+Service-order differences (truck@tick per neighbourhood):
+  N1: [T1@t9, T3@t40]  vs  [T1@t10, T2@t71, T3@t104]
+  N2: [T1@t29, T3@t54]  vs  [T2@t11, T1@t108]
+  N3: [T2@t9, T2@t41, T2@t71, T3@t79]  vs  [T3@t12, T1@t77]
+  N4: [T3@t13, T2@t29, T2@t55, T3@t91]  vs  [T3@t32]
+Truck x neighbourhood collections (left/right):
+  T1: N1 1/1  N2 1/0  N3 0/1  N4 0/0  
+  T2: N1 0/1  N2 0/1  N3 3/0  N4 2/0  
+  T3: N1 1/1  N2 1/0  N3 1/1  N4 2/1  
+Routes:
+  T1: diverges at arrival #1: N1@8 vs N1@9
+  T2: diverges at arrival #1: N3@8 vs N2@10
+  T3: diverges at arrival #1: N4@12 vs N3@11
+Candidate patterns (left):
+  [observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T1 1/2; N2: T1 1/2; N3: T2 3/4; N4: T2 2/4)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.05 (T1 3843 kg, T2 3393 kg, T3 4304 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=0}, queued truck-minutes {RF=0, WF=0}
+Candidate patterns (right):
+  [not observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T1 1/3; N2: T2 1/1; N3: T1 1/2; N4: T3 1/1)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.18 (T1 3620 kg, T2 2516 kg, T3 5757 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=0}, queued truck-minutes {RF=0, WF=0}
+Note: Outcome differences come from the stated configuration difference; both runs share the same seed and external workload.

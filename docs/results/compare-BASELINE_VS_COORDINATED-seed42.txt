@@ -1,0 +1,48 @@
+=== A vs B: Fixed-plan baseline vs Coordinated MAS ===
+Left : A_A_FIXED_PLAN
+Right: B_B_COORDINATED
+Configuration differences: [A: Trucks follow the documented fixed cyclic routes; no bidding, no reassignment., B: Neighbourhoods tender collections; trucks bid; facilities negotiate unloading slots.]
+Identical external workload: true
+Metric                           Unit         Left        Right        Delta
+Collected (total)                  kg      11454.3      14023.5      +2569.2
+Collected recyclable               kg       4566.2       5774.7      +1208.5
+Collected residual                 kg       6888.1       8248.8      +1360.7
+Delivered to RF                    kg       1524.6       4407.8      +2883.2
+Delivered to WF                    kg       6535.7       4475.0      -2060.7
+Uncollected at end                 kg       4988.3       2419.1      -2569.2
+On trucks at end                   kg       3394.0       5140.7      +1746.7
+Peak overflow                      kg          0.0          0.0         +0.0
+Overflow exposure              kg-min          0.0          0.0         +0.0
+Requests served                 count          4.0          8.0         +4.0
+Mean wait (served)                min         16.0         17.9         +1.9
+Max wait (served)                 min         30.0         33.0         +3.0
+Unserved requests               count          0.0          0.0         +0.0
+Outstanding at end              count          2.0          0.0         -2.0
+Travel distance                    km        129.3        114.7        -14.6
+Mean truck utilisation              %         98.1         96.9         -1.1
+Peak queue RF                  trucks          0.0          0.0         +0.0
+Peak queue WF                  trucks          0.0          0.0         +0.0
+ACL messages sent               count         42.0        147.0       +105.0
+First divergence tick: 0
+Service-order differences (truck@tick per neighbourhood):
+  N1: [T1@t9, T3@t40]  vs  [T1@t10, T2@t71]
+  N2: [T1@t29, T3@t54]  vs  [T2@t11, T2@t93]
+  N3: [T2@t9, T2@t41, T2@t71, T3@t79]  vs  [T3@t12, T1@t77]
+  N4: [T3@t13, T2@t29, T2@t55, T2@t88]  vs  [T3@t32, T3@t107]
+Truck x neighbourhood collections (left/right):
+  T1: N1 1/1  N2 1/0  N3 0/1  N4 0/0  
+  T2: N1 0/1  N2 0/2  N3 3/0  N4 3/0  
+  T3: N1 1/0  N2 1/0  N3 1/1  N4 1/1  
+Routes:
+  T1: diverges at arrival #1: N1@8 vs N1@9
+  T2: diverges at arrival #1: N3@8 vs N2@10
+  T3: diverges at arrival #1: N4@12 vs N3@11
+Candidate patterns (left):
+  [observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T1 1/2; N2: T1 1/2; N3: T2 3/4; N4: T2 3/4)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.06 (T1 3843 kg, T2 4286 kg, T3 3325 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=0}, queued truck-minutes {RF=0, WF=0}
+Candidate patterns (right):
+  [not observed] Repeated service partnerships - top-truck share of visits per neighbourhood (N1: T1 1/2; N2: T2 2/2; N3: T1 1/2; N4: T3 1/1)
+  [not observed] Workload concentration - Gini of kg collected per truck = 0.07 (T1 3620 kg, T2 4947 kg, T3 3807 kg)
+  [not observed] Facility congestion - peak queue {RF=0, WF=0}, queued truck-minutes {RF=0, WF=0}
+Note: Outcome differences come from the stated configuration difference; both runs share the same seed and external workload.

@@ -1,0 +1,93 @@
+{
+  "name": "Kelani Riverside Urban Council - festival week (fictional)",
+  "description": "Heavier synthetic workload: a temple festival near Nelum Terrace raises generation and the market peaks earlier. Same council, roads, trucks and facilities as the default scenario.",
+  "seed": 7,
+  "durationMinutes": 120,
+  "mode": "COORDINATED",
+  "truckSpeedKmPerMin": 0.6,
+  "nodes": [
+    { "id": "DEPOT", "label": "Council Truck Depot", "kind": "DEPOT", "x": 8, "y": 50 },
+    { "id": "J1", "label": "Baseline Junction", "kind": "JUNCTION", "x": 28, "y": 30 },
+    { "id": "J2", "label": "Canal Junction", "kind": "JUNCTION", "x": 28, "y": 70 },
+    { "id": "J3", "label": "Clock Tower Junction", "kind": "JUNCTION", "x": 52, "y": 50 },
+    { "id": "J4", "label": "Station Junction", "kind": "JUNCTION", "x": 74, "y": 28 },
+    { "id": "J5", "label": "Lake Road Junction", "kind": "JUNCTION", "x": 74, "y": 72 },
+    { "id": "N1", "label": "Araliya Market", "kind": "NEIGHBOURHOOD", "x": 18, "y": 10 },
+    { "id": "N2", "label": "Kumbuk Gardens", "kind": "NEIGHBOURHOOD", "x": 48, "y": 14 },
+    { "id": "N3", "label": "Nelum Terrace", "kind": "NEIGHBOURHOOD", "x": 42, "y": 90 },
+    { "id": "N4", "label": "Mal Watta Housing", "kind": "NEIGHBOURHOOD", "x": 60, "y": 62 },
+    { "id": "RF", "label": "Green Loop Recycling Centre", "kind": "FACILITY", "x": 94, "y": 18 },
+    { "id": "WF", "label": "Residual Transfer Station", "kind": "FACILITY", "x": 94, "y": 84 }
+  ],
+  "roads": [
+    { "from": "DEPOT", "to": "J1", "km": 2.8 },
+    { "from": "DEPOT", "to": "J2", "km": 2.8 },
+    { "from": "J1", "to": "N1", "km": 2.2 },
+    { "from": "J1", "to": "N2", "km": 2.6 },
+    { "from": "N1", "to": "N2", "km": 3.0 },
+    { "from": "J1", "to": "J3", "km": 3.1 },
+    { "from": "J2", "to": "J3", "km": 3.1 },
+    { "from": "J2", "to": "N3", "km": 2.4 },
+    { "from": "N2", "to": "J4", "km": 3.0 },
+    { "from": "J3", "to": "J4", "km": 3.1 },
+    { "from": "J3", "to": "N4", "km": 1.5 },
+    { "from": "N4", "to": "J5", "km": 1.7 },
+    { "from": "J3", "to": "J5", "km": 3.1 },
+    { "from": "J4", "to": "RF", "km": 2.2 },
+    { "from": "J5", "to": "WF", "km": 2.3 },
+    { "from": "N3", "to": "J5", "km": 3.7 },
+    { "from": "J4", "to": "J5", "km": 4.4 }
+  ],
+  "neighbourhoods": [
+    {
+      "id": "N1", "name": "Araliya Market", "node": "N1",
+      "storageCapacityKg": 2600, "initialRecyclableKg": 640, "initialResidualKg": 900,
+      "requestThresholdFraction": 0.45, "serviceWindowStart": 0, "serviceWindowEnd": 110, "urgency": "HIGH",
+      "generation": { "recyclableKgPerMin": 11, "residualKgPerMin": 15, "noiseFraction": 0.35,
+        "peaks": [ { "fromTick": 15, "toTick": 50, "multiplier": 1.7 } ],
+        "burstProbabilityPerMin": 0.03, "burstKg": 160 }
+    },
+    {
+      "id": "N2", "name": "Kumbuk Gardens", "node": "N2",
+      "storageCapacityKg": 2400, "initialRecyclableKg": 420, "initialResidualKg": 700,
+      "requestThresholdFraction": 0.45, "serviceWindowStart": 0, "serviceWindowEnd": 120, "urgency": "NORMAL",
+      "generation": { "recyclableKgPerMin": 7, "residualKgPerMin": 11, "noiseFraction": 0.3,
+        "peaks": [], "burstProbabilityPerMin": 0.01, "burstKg": 120 }
+    },
+    {
+      "id": "N3", "name": "Nelum Terrace", "node": "N3",
+      "storageCapacityKg": 2200, "initialRecyclableKg": 520, "initialResidualKg": 780,
+      "requestThresholdFraction": 0.40, "serviceWindowStart": 0, "serviceWindowEnd": 120, "urgency": "HIGH",
+      "generation": { "recyclableKgPerMin": 8, "residualKgPerMin": 13, "noiseFraction": 0.35,
+        "peaks": [ { "fromTick": 40, "toTick": 100, "multiplier": 1.8 } ],
+        "burstProbabilityPerMin": 0.03, "burstKg": 180 }
+    },
+    {
+      "id": "N4", "name": "Mal Watta Housing", "node": "N4",
+      "storageCapacityKg": 2500, "initialRecyclableKg": 480, "initialResidualKg": 720,
+      "requestThresholdFraction": 0.45, "serviceWindowStart": 0, "serviceWindowEnd": 120, "urgency": "NORMAL",
+      "generation": { "recyclableKgPerMin": 7, "residualKgPerMin": 12, "noiseFraction": 0.3,
+        "peaks": [ { "fromTick": 0, "toTick": 30, "multiplier": 1.3 } ],
+        "burstProbabilityPerMin": 0.015, "burstKg": 130 }
+    }
+  ],
+  "trucks": [
+    { "id": "T1", "name": "Compactor 1", "startNode": "DEPOT", "recyclableCapacityKg": 1800, "residualCapacityKg": 2800,
+      "loadingRateKgPerMin": 150, "serviceSetupMinutes": 2, "availableFromTick": 0, "maxCommitments": 3,
+      "fixedRoute": [ "N1", "N2" ] },
+    { "id": "T2", "name": "Compactor 2", "startNode": "DEPOT", "recyclableCapacityKg": 1800, "residualCapacityKg": 2800,
+      "loadingRateKgPerMin": 150, "serviceSetupMinutes": 2, "availableFromTick": 0, "maxCommitments": 3,
+      "fixedRoute": [ "N3", "N4" ] },
+    { "id": "T3", "name": "Compactor 3", "startNode": "DEPOT", "recyclableCapacityKg": 1800, "residualCapacityKg": 2800,
+      "loadingRateKgPerMin": 150, "serviceSetupMinutes": 2, "availableFromTick": 0, "maxCommitments": 3,
+      "fixedRoute": [ "N4", "N1", "N2", "N3" ] }
+  ],
+  "facilities": [
+    { "id": "RF", "name": "Green Loop Recycling Centre", "node": "RF", "role": "recycler",
+      "accepts": [ "RECYCLABLE" ], "capacityKg": 6500, "bays": 2, "unloadMinutes": 6 },
+    { "id": "WF", "name": "Residual Transfer Station", "node": "WF", "role": "disposal_operator",
+      "accepts": [ "RESIDUAL" ], "capacityKg": 11000, "bays": 2, "unloadMinutes": 6 }
+  ],
+  "protocol": null,
+  "disruptions": []
+}
